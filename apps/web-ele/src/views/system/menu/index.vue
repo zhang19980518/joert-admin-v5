@@ -1,29 +1,29 @@
 <script lang="ts" setup>
-import type { VbenFormProps } from "#/adapter/form";
-import type { VxeGridProps } from "#/adapter/vxe-table";
+import type { VbenFormProps } from '#/adapter/form';
+import type { VxeGridProps } from '#/adapter/vxe-table';
 
-import { h } from "vue";
+import { h } from 'vue';
 
-import { useVbenVxeGrid } from "#/adapter/vxe-table";
-import { addMenu, getAllMenusPage } from "#/api";
+import { useVbenVxeGrid } from '#/adapter/vxe-table';
+import { getAllMenusPage } from '#/api';
 
 const formOptions: VbenFormProps = {
   schema: [
     {
-      component: "Input",
+      component: 'Input',
       componentProps: {
-        placeholder: "请输入菜单名称",
+        placeholder: '请输入菜单名称',
       },
-      fieldName: "cnTitle",
-      label: "菜单名称",
+      fieldName: 'cnTitle',
+      label: '菜单名称',
     },
     {
-      component: "Input",
+      component: 'Input',
       componentProps: {
-        placeholder: "请填写路径",
+        placeholder: '请填写路径',
       },
-      fieldName: "path",
-      label: "路径",
+      fieldName: 'path',
+      label: '路径',
     },
   ],
   // 默认展开
@@ -31,7 +31,7 @@ const formOptions: VbenFormProps = {
   // 控制表单是否显示折叠按钮
   showCollapseButton: false,
   submitButtonOptions: {
-    content: "查询",
+    content: '查询',
   },
   // 是否在字段值改变时提交表单
   submitOnChange: false,
@@ -45,21 +45,21 @@ const gridOptions: VxeGridProps<any> = {
   //   labelField: "name",
   // },
   columns: [
-    { title: "序号", field: "id", width: 50 },
-    { field: "cnTitle", title: "菜单名称" },
-    { field: "name", title: "配置i18n项" },
-    { field: "title", title: "配置i18n项" },
-    { field: "component", title: "组件" },
-    { field: "path", title: "路径" },
-    { field: "sortOrder", title: "排序" },
-    { title: "操作", width: 200, slots: { default: "action" } },
+    { title: '序号', field: 'id', width: 50 },
+    { field: 'cnTitle', title: '菜单名称' },
+    { field: 'name', title: '配置i18n项' },
+    { field: 'title', title: '配置i18n项' },
+    { field: 'component', title: '组件' },
+    { field: 'path', title: '路径' },
+    { field: 'sortOrder', title: '排序' },
+    { title: '操作', width: 200, slots: { default: 'action' } },
   ],
   keepSource: false,
   proxyConfig: {
     ajax: {
       query: async (
         { page }: { page: { currentPage: number; pageSize: number } },
-        formValues: Record<string, any>
+        formValues: Record<string, any>,
       ) => {
         const data = await getAllMenusPage({
           page: page.currentPage,
@@ -78,9 +78,9 @@ const gridOptions: VxeGridProps<any> = {
 };
 
 const formData = reactive({
-  cnTitle: "",
-  path: "",
-  component: "",
+  cnTitle: '',
+  path: '',
+  component: '',
   sortOrder: 0,
 });
 
@@ -88,48 +88,40 @@ const [Grid] = useVbenVxeGrid({ formOptions, gridOptions });
 
 const handleAdd = () => {
   ElMessageBox.confirm({
-    title: "新增菜单",
-    message: h("div", {}, [
-      h("el-form", { model: formData }, [
-        h("el-form-item", { label: "菜单名称" }, [
-          h("el-input", {
+    title: '新增菜单',
+    message: h('div', {}, [
+      h('el-form', { model: formData }, [
+        h('el-form-item', { label: '菜单名称' }, [
+          h('el-input', {
             modelValue: formData.cnTitle,
-            "onUpdate:modelValue": (val) => (formData.cnTitle = val),
+            'onUpdate:modelValue': (val) => (formData.cnTitle = val),
           }),
         ]),
-        h("el-form-item", { label: "路径" }, [
-          h("el-input", {
+        h('el-form-item', { label: '路径' }, [
+          h('el-input', {
             modelValue: formData.path,
-            "onUpdate:modelValue": (val) => (formData.path = val),
+            'onUpdate:modelValue': (val) => (formData.path = val),
           }),
         ]),
-        h("el-form-item", { label: "组件" }, [
-          h("el-input", {
+        h('el-form-item', { label: '组件' }, [
+          h('el-input', {
             modelValue: formData.component,
-            "onUpdate:modelValue": (val) => (formData.component = val),
+            'onUpdate:modelValue': (val) => (formData.component = val),
           }),
         ]),
-        h("el-form-item", { label: "排序" }, [
-          h("el-input-number", {
+        h('el-form-item', { label: '排序' }, [
+          h('el-input-number', {
             modelValue: formData.sortOrder,
-            "onUpdate:modelValue": (val) => (formData.sortOrder = val),
+            'onUpdate:modelValue': (val) => (formData.sortOrder = val),
           }),
         ]),
       ]),
     ]),
     showCancelButton: true,
-    confirmButtonText: "提交",
-    cancelButtonText: "取消",
+    confirmButtonText: '提交',
+    cancelButtonText: '取消',
     beforeClose: (action, instance, done) => {
-      if (action === "confirm") {
-        addMenu(formData).then(() => {
-          done();
-          // 刷新菜单列表
-          gridOptions.proxyConfig.ajax.query(
-            { page: { currentPage: 1, pageSize: 10 } },
-            {}
-          );
-        });
+      if (action === 'confirm') {
       } else {
         done();
       }
@@ -146,16 +138,16 @@ const handleView = (row) => {
       <div class="detail-item"><span>排序：</span>${row.sortOrder}</div>
     </div>`,
     {
-      title: "菜单详情",
+      title: '菜单详情',
       dangerouslyUseHTMLString: true,
-      customClass: "menu-detail-dialog",
-    }
+      customClass: 'menu-detail-dialog',
+    },
   );
 };
 
 const handleDelete = (row) => {
   // 调用删除菜单API
-  console.log("删除菜单:", row);
+  console.log('删除菜单:', row);
   // TODO: 调用删除菜单API
   deleteMenu(row.id).then(() => {
     // 刷新菜单列表

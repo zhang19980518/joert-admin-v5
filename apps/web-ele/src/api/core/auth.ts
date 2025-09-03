@@ -1,5 +1,4 @@
 import { baseRequestClient, requestClient } from '#/api/request';
-import { crypt } from '#/util/rsa_util';
 
 export namespace AuthApi {
   /** 登录接口参数 */
@@ -10,7 +9,7 @@ export namespace AuthApi {
 
   /** 登录接口返回值 */
   export interface LoginResult {
-    accessToken: string;
+    data: string;
   }
 
   export interface RefreshTokenResult {
@@ -23,10 +22,7 @@ export namespace AuthApi {
  * 登录
  */
 export async function loginApi(data: AuthApi.LoginParams) {
-  if (data.password !== null) {
-    data.password = crypt(data.password);
-  }
-  return requestClient.post<AuthApi.LoginResult>('/auth/login', data);
+  return requestClient.post<AuthApi.LoginResult>('/login', data);
 }
 
 /**
